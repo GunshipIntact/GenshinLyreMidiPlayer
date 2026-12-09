@@ -1,6 +1,6 @@
 # 【 Genshin 原神 Windsong Lyre MIDI Auto Player 】
 
-A MIDI to key player for Genshin Impact's Windsong Lyre, Floral Zither, and Vintage Lyre made using C# and WPF using Windows Mica design. If you enjoyed this project, consider [contributing](#contributing) or 🌟 starring the repository. Thank you~
+A MIDI to key player for Genshin Impact's Windsong Lyre, Floral Zither, Vintage Lyre, and Guitar made using C# and WPF using Windows Mica design. If you enjoyed this project, consider [contributing](#contributing) or 🌟 starring the repository. Thank you~
 
 ## **[Download latest version][latest]** [![GitHub all releases](https://img.shields.io/github/downloads/sabihoshi/GenshinLyreMidiPlayer/total?style=social)][latest] [![GitHub release (latest by date)](https://img.shields.io/github/v/release/sabihoshi/GenshinLyreMidiPlayer)][latest]
 
@@ -28,6 +28,19 @@ A MIDI to key player for Genshin Impact's Windsong Lyre, Floral Zither, and Vint
 * History and Settings are now persisted even if you close the app.
 * You can have the lyre auto play at a specified time. This can be found inside the settings page.
 * [![](https://img.shields.io/badge/v1.10.2-New!-yellow)](https://github.com/sabihoshi/GenshinLyreMidiPlayer/releases/tag/v1.10.2) Filter tracks using the search box.
+
+## Instruments
+Pick the instrument in **Settings > Instrument**. Each one uses a different key layout:
+
+| Instrument | Q W E R T Y U | A S D F G H J | Z X C V B N M |
+| --- | --- | --- | --- |
+| Windsong Lyre / Floral Zither | C5 to B5 | C4 to B4 | C3 to B3 |
+| Vintage Lyre | C5 Db5 Eb5 F5 G5 Ab5 Bb5 | C4 D4 Eb4 F4 G4 A4 Bb4 | C3 D3 Eb3 F3 G3 A3 Bb3 |
+| Guitar | Chords: C Dm Em F G Am G7 | C5 to B5 | C4 to B4 |
+
+**How the guitar plays chords:** MIDI notes in the bass octave (C3 to B3) press the chord keys. The bass note picks the chord built on that note of the C major scale: C → C, D → Dm, E → Em, F → F, G → G, A → Am, B → G7. Notes from C4 to B5 play the single-note rows as usual. If a song has no bass part, no chords are played; if its melody dips into the C3 octave, those notes become chords, so you may want to turn off tracks or change the key.
+
+Turn on **Hold notes** in Settings to hold keys for the length of each MIDI note, for instruments that sustain held notes.
 
 # Piano Sheet [![](https://img.shields.io/badge/v2.1.0.1-New!-yellow)](https://github.com/sabihoshi/GenshinLyreMidiPlayer/releases/tag/v2.1.0.1)
 The first version of the Piano Sheet has been added, this allows you to easily share songs to other people, or for yourself to try. You can change the delimiter as well as the split size, and spacing. This will use the current keyboard layout that you have chosen.

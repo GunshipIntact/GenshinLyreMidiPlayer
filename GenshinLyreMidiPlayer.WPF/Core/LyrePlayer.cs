@@ -18,14 +18,18 @@ public static class LyrePlayer
     {
         if (direction is Transpose.Ignore) return noteId;
         var notes = GetNotes(instrument);
+        // Not every instrument lists its notes in ascending order (the guitar lists its
+        // chord row last), so use the real lowest and highest notes.
+        var lowest = notes.Min();
+        var highest = notes.Max();
         while (true)
         {
             if (notes.Contains(noteId))
                 return noteId;
 
-            if (noteId < notes.First())
+            if (noteId < lowest)
                 noteId += 12;
-            else if (noteId > notes.Last())
+            else if (noteId > highest)
                 noteId -= 12;
             else
             {

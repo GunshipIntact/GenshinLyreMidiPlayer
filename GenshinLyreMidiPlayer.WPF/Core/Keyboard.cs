@@ -14,7 +14,8 @@ public static class Keyboard
     {
         WindsongLyre,
         FloralZither,
-        VintageLyre
+        VintageLyre,
+        Guitar
     }
 
     public enum Layout
@@ -32,7 +33,8 @@ public static class Keyboard
     {
         [Instrument.WindsongLyre] = "Windsong Lyre",
         [Instrument.FloralZither] = "Floral Zither",
-        [Instrument.VintageLyre]  = "Vintage Lyre"
+        [Instrument.VintageLyre]  = "Vintage Lyre",
+        [Instrument.Guitar]       = "Guitar (chords + notes)"
     };
 
     public static readonly Dictionary<Layout, string> LayoutNames = new()
@@ -289,6 +291,45 @@ public static class Keyboard
         82  // Bb5
     };
 
+    /// <summary>
+    ///     The guitar has a chord row instead of a bass row. Its keys are listed in the
+    ///     same order as the keyboard layouts (bottom row, middle row, top row):
+    ///     <list type="bullet">
+    ///         <item>Z-M (C clef): single notes C4-B4</item>
+    ///         <item>A-J (treble): single notes C5-B5</item>
+    ///         <item>Q-U (chords): C, Dm, Em, F, G, Am, G7</item>
+    ///     </list>
+    ///     A chord key is triggered by a MIDI note in the bass octave (C3-B3). The bass note
+    ///     picks the diatonic chord built on that scale degree of C major, so a bass line of
+    ///     C, D, E, F, G, A, B strums C, Dm, Em, F, G, Am and G7 (which contains B).
+    /// </summary>
+    private static readonly List<int> GuitarNotes = new()
+    {
+        60, // C4
+        62, // D4
+        64, // E4
+        65, // F4
+        67, // G4
+        69, // A4
+        71, // B4
+
+        72, // C5
+        74, // D5
+        76, // E5
+        77, // F5
+        79, // G5
+        81, // A5
+        83, // B5
+
+        48, // C3 -> C chord
+        50, // D3 -> Dm chord
+        52, // E3 -> Em chord
+        53, // F3 -> F chord
+        55, // G3 -> G chord
+        57, // A3 -> Am chord
+        59  // B3 -> G7 chord
+    };
+
     public static IEnumerable<VirtualKeyCode> GetLayout(Layout layout) => layout switch
     {
         Layout.QWERTY      => QWERTY,
@@ -306,6 +347,7 @@ public static class Keyboard
         Instrument.WindsongLyre => DefaultNotes,
         Instrument.FloralZither => DefaultNotes,
         Instrument.VintageLyre  => VintageNotes,
+        Instrument.Guitar       => GuitarNotes,
         _                       => DefaultNotes
     };
 }
