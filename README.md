@@ -40,6 +40,8 @@ Pick the instrument in **Settings > Instrument**. Each one uses a different key 
 
 **How the guitar plays chords:** MIDI notes in the bass octave (C3 to B3) press the chord keys. The bass note picks the chord built on that note of the C major scale: C → C, D → Dm, E → Em, F → F, G → G, A → Am, B → G7. Notes from C4 to B5 play the single-note rows as usual. If a song has no bass part, no chords are played; if its melody dips into the C3 octave, those notes become chords, so you may want to turn off tracks or change the key.
 
+**Songs sound out of tune?** The instruments can only play the notes in the table, so a song in another key has notes that get skipped or snapped to a neighbour. Open the song, pick your instrument, then press **Auto key** in Settings. It picks the key and octave where the most notes fit, and shows how many fit. Turn off tracks you don't need (like drums or a second melody) before pressing it.
+
 Turn on **Hold notes** in Settings to hold keys for the length of each MIDI note, for instruments that sustain held notes.
 
 # Piano Sheet [![](https://img.shields.io/badge/v2.1.0.1-New!-yellow)](https://github.com/sabihoshi/GenshinLyreMidiPlayer/releases/tag/v2.1.0.1)

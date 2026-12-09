@@ -19,6 +19,7 @@ using GenshinLyreMidiPlayer.WPF.ModernWPF;
 using GenshinLyreMidiPlayer.WPF.ModernWPF.Animation;
 using GenshinLyreMidiPlayer.WPF.ModernWPF.Animation.Transitions;
 using JetBrains.Annotations;
+using Melanchall.DryWetMidi.Interaction;
 using Microsoft.Win32;
 using ModernWpf;
 using ModernWpf.Controls;
@@ -389,6 +390,45 @@ public class SettingsPageViewModel : Screen
 
     [UsedImplicitly]
     private void OnIncludeBetaUpdatesChanged() => _ = CheckForUpdate();
+
+    public string? AutoKeyResult { get; set; }
+
+    /// <summary>
+    ///     Finds the key offset that lets the most notes of the opened song be played
+    ///     on the selected instrument without snapping. This fixes both the key (songs not
+    ///     written in C major, or not in the Vintage Lyre's scale) and the octave.
+    /// </summary>
+    [UsedImplicitly]
+    public void AutoKey()
+    {
+        var file = Playlist.OpenedFile;
+        if (file is null)
+        {
+            AutoKeyResult = "Open a song first.";
+            return;
+        }
+
+        var playable = Keyboard.GetNotes(SelectedInstrument.Key);
+        // Channel 10 (index 9) is drums, which have no real pitch.
+        var pitches = file.Midi.GetNotes()
+            .Where(n => n.Channel != 9)
+            .Select(n => (int) n.NoteNumber)
+            .ToList();
+        if (pitches.Count == 0)
+        {
+            AutoKeyResult = "This song has no notes.";
+            return;
+        }
+
+        var best = Enumerable.Range(MinOffset, MaxOffset - MinOffset + 1)
+            .Select(offset => (Offset: offset, Count: pitches.Count(p => playable.Contains(p - offset))))
+            .OrderByDescending(r => r.Count)
+            .ThenBy(r => Math.Abs(r.Offset - KeyOffset))
+            .First();
+
+        KeyOffset     = best.Offset;
+        AutoKeyResult = $"{100 * best.Count / pitches.Count}% of notes fit";
+    }
 
     [UsedImplicitly]
     private async void OnKeyOffsetChanged()
