@@ -1,4 +1,4 @@
-<UserControl
+﻿<UserControl
     x:Class="GenshinLyreMidiPlayer.WPF.Views.SettingsPageView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -37,6 +37,17 @@
                 <modern:NumberBox
                     Header="{Binding Key}" Value="{Binding KeyOffset}"
                     Minimum="{Binding MinOffset}" Maximum="{Binding MaxOffset}" />
+
+                <Button
+                    VerticalAlignment="Bottom"
+                    Command="{s:Action AutoKey}"
+                    ToolTip="Pick the key and octave that fit the selected instrument best">
+                    Auto key
+                </Button>
+
+                <TextBlock
+                    VerticalAlignment="Bottom" Margin="8,0,0,6"
+                    Text="{Binding AutoKeyResult}" />
             </modern:SimpleStackPanel>
 
             <modern:SimpleStackPanel Orientation="Horizontal">
